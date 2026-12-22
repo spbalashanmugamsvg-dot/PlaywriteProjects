@@ -8,10 +8,6 @@ export class LoginPage {
     await expect(this.page.locator('#login-button')).toBeVisible();
   }
 
-  /**
-   * Read the current credentials displayed by SauceDemo rather than
-   * hardcoding a password that may change.
-   */
   async getStandardUserCredentials(): Promise<{ username: string; password: string }> {
     const credentialsText = await this.page.locator('.login_credentials').innerText();
     const passwordText = await this.page.locator('.login_password').innerText();
